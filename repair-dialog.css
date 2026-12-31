@@ -1,0 +1,112 @@
+/* Keep the original logo, using its luminance as opacity rather than painting a black image. */
+.brand-logo{
+  background:url('./assets/logo.webp') center / 100% auto no-repeat;
+  mix-blend-mode:screen;
+  filter:contrast(1.08);
+  flex:none;
+}
+@supports (mask-mode:luminance){
+  .brand-logo{
+    background:#f5f8ff;
+    mask-image:url('./assets/logo.webp');
+    mask-mode:luminance;
+    mask-position:center;
+    mask-size:100% auto;
+    mask-repeat:no-repeat;
+    mix-blend-mode:normal;
+    filter:none;
+  }
+}
+.repair-entry{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;
+  padding:clamp(20px,4vw,38px);border:1px solid #354963;border-radius:21px;
+  background:radial-gradient(ellipse at 100% 0,#7ba5e31d,transparent 60%),linear-gradient(145deg,#18273b,#111e30);
+  box-shadow:inset 0 1px 0 #e5eeff1c,0 14px 35px #05091137;
+}
+.repair-entry h2{font-size:clamp(1.55rem,3vw,2.3rem)}
+.repair-entry p{margin-top:10px}
+.repair-entry-path{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:18px;color:#bdcfe9;font-size:.82rem}
+.repair-entry-path span:nth-child(odd){padding:7px 12px;border:1px solid #3b5270;border-radius:99px;background:#142237}
+.repair-entry-path span:nth-child(even){color:#7899c3;font-size:1.2rem}
+.repair-entry .repair-entry-selection{color:#dceaff;font-weight:600;overflow-wrap:anywhere}
+.repair-entry>.btn{white-space:nowrap}
+.repair-dialog{
+  position:fixed;inset:0;margin:auto;
+  width:min(800px,calc(100% - 32px));max-width:calc(100% - 32px);
+  max-height:min(88vh,800px);max-height:min(88dvh,800px);
+  color:var(--text);background:linear-gradient(145deg,#17253a,#101b2b);
+  border:1px solid #496281;border-radius:23px;padding:0;overflow:hidden;
+  box-shadow:0 30px 100px #01040bba,inset 0 1px 0 #dbe9ff41;
+}
+.repair-dialog:not([open]){display:none}
+.repair-dialog[open]{display:flex;flex-direction:column;animation:ye-repair-dialog-in .24s cubic-bezier(.2,.8,.2,1) both}
+.repair-dialog::backdrop{background:#030815b5;backdrop-filter:blur(7px)}
+@keyframes ye-repair-dialog-in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+body:has(.repair-dialog[open]){overflow:hidden}
+.repair-dialog-header{flex:none;padding:24px 26px 20px;border-bottom:1px solid #2c4059;background:#152236}
+.repair-dialog-top{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.repair-dialog-header h2{font-size:clamp(1.6rem,4.5vw,2.25rem);margin:20px 0 0;line-height:1.12}
+.repair-dialog-header h2:focus{outline:none}
+.repair-dialog-progress{display:flex;align-items:center;flex-wrap:wrap;gap:12px;list-style:none;padding:0;margin:0}
+.repair-dialog-step{display:flex;align-items:center;gap:7px;color:#899bb6;font-size:.8rem;font-weight:600}
+.repair-dialog-step>span:first-child{display:grid;place-items:center;width:26px;height:26px;border-radius:99px;background:#1c2e45;border:1px solid #405776;color:#afc2de;font-size:.75rem}
+.repair-dialog-step.current{color:#eef6ff}
+.repair-dialog-step.current>span:first-child{background:#d9e8fc;color:#142640;border-color:#eff7ff;box-shadow:0 0 16px #d5e6ff26}
+.repair-dialog-step.complete{color:#c7dcf8}
+.repair-dialog-step.complete>span:first-child{background:#273e5a;color:#c6e1ff;border-color:#789ec6}
+.repair-dialog-close{width:41px;height:41px;min-width:41px;border:1px solid #3e536e;border-radius:12px;background:#1b2c43;font-size:1.65rem;line-height:1;display:grid;place-items:center;padding:0}
+.repair-dialog-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#526d90 #132135;padding:22px 26px 27px}
+.repair-dialog-body>.repair-search-label:first-child{margin-top:0}
+.repair-dialog-footer{flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 26px;border-top:1px solid #2c4059;background:#132033}
+.repair-dialog-footer .btn{min-height:42px}
+.repair-dialog-cancel{margin-left:auto}
+.repair-dialog-devices{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.repair-dialog-devices .repair-device{display:grid;grid-template-columns:82px minmax(0,1fr) 29px;align-items:center;gap:10px;min-height:86px;padding:7px 12px 7px 7px;border-color:#364e6c;background:linear-gradient(130deg,#1b2d45,#142337);border-radius:14px}
+.repair-dialog-devices .repair-device-art{width:82px;height:82px;border-radius:9px;aspect-ratio:1}
+.repair-dialog-devices .repair-device-copy{background:none!important;padding:0;min-width:0}
+.repair-dialog-devices .repair-device-copy strong{font-size:1rem}
+.repair-dialog-devices .repair-device-copy>span{font-size:.75rem}
+.repair-dialog-devices .repair-selected{position:static}
+.repair-dialog .repair-model-grid{max-height:none;overflow:visible;grid-template-columns:repeat(2,minmax(0,1fr));padding:2px 0 6px}
+.repair-dialog .model-option{min-height:56px}
+.repair-dialog .model-name{font-size:.88rem}
+.repair-dialog .repair-series{margin-bottom:15px}
+.repair-dialog .repair-consult-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.repair-dialog .repair-price-cards{grid-template-columns:minmax(0,1fr)}
+.repair-dialog .repair-quote-card{background:linear-gradient(145deg,#20334c,#17263b);border-color:#3c5473}
+.repair-dialog-selected-model{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;background:#1b2b40;border:1px solid #39516f;border-radius:12px;margin-bottom:18px;overflow-wrap:anywhere}
+.repair-dialog-selected-model strong{font-size:1rem;color:#ebf4ff}.repair-dialog-selected-model>span{color:#acbdd7;font-size:.8rem}
+.repair-dialog-message{padding:28px 12px;text-align:center}
+.repair-custom-entry{max-width:480px;margin:4px auto 20px}
+.repair-custom-entry .btn{margin-top:8px}
+.repair-dialog-body .notice+.btn{margin-top:16px}
+@media(max-width:700px){
+ .repair-entry{grid-template-columns:1fr;gap:18px}
+ .repair-entry>.btn{justify-self:start}
+ .repair-dialog{width:calc(100% - 20px);max-width:calc(100% - 20px);max-height:92vh;max-height:92dvh;border-radius:19px}
+ .repair-dialog-header{padding:16px 15px 14px}
+ .repair-dialog-header h2{margin-top:15px}
+ .repair-dialog-progress{gap:8px}
+ .repair-dialog-step{font-size:.72rem;gap:4px}
+ .repair-dialog-step>span:first-child{width:22px;height:22px}
+ .repair-dialog-close{width:36px;height:36px;min-width:36px}
+ .repair-dialog-body{padding:16px 15px 20px}
+ .repair-dialog-devices{grid-template-columns:1fr}
+ .repair-dialog-devices .repair-device{min-height:73px;grid-template-columns:64px minmax(0,1fr) 27px;gap:11px}
+ .repair-dialog-devices .repair-device-art{width:64px;height:64px}
+ .repair-dialog .repair-model-grid{gap:8px}
+ .repair-dialog .model-option{padding:8px;min-height:57px}
+ .repair-dialog .model-name{font-size:.79rem}
+ .repair-dialog .repair-consult-grid{grid-template-columns:1fr}
+ .repair-dialog .repair-quote-top{flex-direction:column}
+ .repair-dialog .repair-quote-card .repair-price{text-align:left;max-width:100%}
+ .repair-dialog-footer{padding:13px 15px}
+ .repair-dialog-footer .btn{width:auto;min-height:43px}
+}
+@media(max-width:365px){
+ .repair-dialog-progress{gap:6px}
+ .repair-dialog-step{font-size:.65rem}
+ .repair-dialog-step>span:first-child{width:19px;height:19px}
+ .repair-dialog .repair-model-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.repair-dialog[open]{animation:none!important}}

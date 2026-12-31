@@ -1,0 +1,173 @@
+/* YEAPPLE / Midnight Blue — soft ink-blue, glass highlights, and readable contrast. */
+:root {
+ color-scheme:dark;
+ --bg:#101724;
+ --panel:#192334;
+ --panel2:#202d42;
+ --text:#eaf0f8;
+ --muted:#a9b7cd;
+ --line:#35435b;
+ --blue:#8cb9f6;
+ --blue2:#adcfff;
+ --radius:18px;
+ --shadow:0 18px 50px #050c1738;
+ --glow:rgba(100,164,255,.14);
+ --focus:#a6ceff;
+}
+html,body{background:var(--bg);color:var(--text)}
+body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:-.018em;background-image:radial-gradient(ellipse at 85% 0%,#234b7b36 0,transparent 35%),radial-gradient(ellipse at 0% 26%,#254a7424 0,transparent 30%);background-repeat:no-repeat}
+h1,h2,h3{letter-spacing:-.042em;color:inherit}p{color:var(--muted)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+::selection{background:#668cbd;color:#101724}
+.skip-link{background:var(--blue);color:#111d30}
+.preview-bar{background:#172235;color:#b2c2d7;border-color:#2e405b}
+.preview-dot{background:#82b6ff;box-shadow:0 0 9px #8abcff8a}
+.header{background:#111c2bea;border-bottom:1px solid #3b52714f;box-shadow:0 10px 34px #050c1725}
+.brand-logo{mix-blend-mode:screen}
+.nav{color:#c1ccda}.nav a:hover,.nav a.active{color:#c0dbff}.nav a.active{text-decoration-color:#80b0ee}
+.location{color:#a7b8ce}.icon-button{color:#ccdcf3}.icon-button:hover{background:#23344d;border-color:#3f5978}
+.person-icon,.person-icon:before{border-color:currentColor}
+.cart-count,.account-discount{background:var(--blue);color:#111e30}
+.page{padding-top:28px}
+.hero{min-height:515px;aspect-ratio:2.22;background-color:#101b2c;border-radius:22px;border:1px solid #405a7bbb;box-shadow:0 18px 55px #050c1740,0 0 34px #4a86c013}
+.hero:before{background:radial-gradient(ellipse at 9% 4%,#407abf55 0,transparent 36%),linear-gradient(90deg,#111d30fa 0%,#172b44db 31%,#162b43a2 45%,#101b2c20 72%,#172d4620)}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 1px 0 #99cbff55,inset 0 -30px 85px #08132233;z-index:0}
+.hero-content{max-width:58%;z-index:1}
+.hero h1{font-size:clamp(3.1rem,5.6vw,5.55rem);line-height:1.03;letter-spacing:-.06em;font-weight:650;color:#f0f5fb}
+.hero h1 span{color:#aacbfa;text-shadow:0 0 28px #81baff24}
+.hero p{color:#c2cddd}
+.service-kicker{color:#a9c7ed}
+.service-kicker:before{background:#83b7ff;box-shadow:0 0 9px #74b4ff70}
+.btn,.drawer .btn{background:linear-gradient(135deg,#a2c9fd,#81adea);border:1px solid #90bcf4;color:#122139;box-shadow:0 4px 16px #86b9f616;font-weight:650}
+.btn:hover{background:#b0d1fb;color:#10213a;box-shadow:0 5px 24px #83b6ff30}
+.btn.secondary,.drawer .btn.secondary{background:#23324986;border-color:#4d6481;color:#deebfc;box-shadow:none}
+.btn.secondary:hover{background:#30465f;border-color:#81a8d3;color:#f3f7ff}
+.btn:disabled{opacity:.48;cursor:not-allowed;box-shadow:none}
+.hero-actions .btn.secondary{background:#172842c4}
+.service-strip{background:#3a4e69;border:1px solid #40516a;color:var(--text);border-radius:16px;box-shadow:0 9px 28px #070e192e}
+.service-strip a{background:linear-gradient(135deg,#23334b,#192638);color:#dbe7f8;padding:24px 25px}
+.service-strip a:hover{background:#2c405b}
+.service-strip strong{color:#e1ecfb;font-weight:650}.service-strip p{color:#a9bad0}.service-strip span{color:#9ec5fb}
+.section{margin-top:50px}.section-head h2{font-weight:650}
+.text-link{color:#accdf8;font-weight:550}.text-link:hover{color:#d3e6ff}
+.category-card{background:#19283e;border-color:#3a4e6b;box-shadow:inset 0 1px 0 #91bbf31b}
+.category-card:hover{border-color:#7199c7;box-shadow:0 12px 34px #0a142536,0 0 20px #6d9dd71d}
+.category-card:after{background:linear-gradient(90deg,#192b42fa 0%,#1a2a40b5 30%,#14243a0c 78%)}
+.category-card .tile-copy{color:#e7eef9}.tile-arrow{color:#a6caff}
+.category-card.trade{background:radial-gradient(ellipse at top right,#5589cf46,transparent 68%),linear-gradient(135deg,#243751,#19283c)}
+.category-card.trade p{color:#b3c3d9}
+.category-strip a{color:#cddbef;background:#192638;border-color:#34465e}
+.category-strip a:hover{background:#263a54;border-color:#6e9ad1}
+.loyalty-banner{border-color:#506989;background:radial-gradient(ellipse at top right,#598ed14a,transparent 52%),linear-gradient(125deg,#192b42,#243752);box-shadow:inset 0 1px 0 #83b7ff25,0 10px 40px #0914232e}
+.loyalty-banner h2{color:#edf3fb}.loyalty-detail{border-color:#4c6689}
+.loyalty-detail .large-value{color:#bad7fd;font-weight:650;text-shadow:0 0 24px #7cb7fa26}
+/* Product cards — clear price hierarchy with a short reflective top edge. */
+.product,.benefit,.info-panel,.account-panel,.auth-card{background:linear-gradient(145deg,#1d2a40,#192334);border-color:#3a4c66;box-shadow:inset 0 1px 0 #90b9ee18,0 3px 17px #08142222}
+.product:hover{border-color:#6d94c2;box-shadow:0 14px 30px #07132142,0 0 20px #6998d222}
+.product:before,.account-panel:before,.auth-card:before{content:"";position:absolute;pointer-events:none;top:0;left:18%;right:18%;height:1px;background:linear-gradient(90deg,transparent,#9cc6ff75,transparent)}
+.account-panel,.auth-card{position:relative}
+.product .photo{background-color:#202c3c;border-bottom-color:#34465f}
+.product-copy h3{font-weight:650}.product-copy p{color:#a9b7cd}
+.price{font-weight:700;color:#f0f5fc}.price-old{color:#a1aec3}
+.discount-label{background:#29486a;border:1px solid #5279a6;color:#c2ddff}
+.heart{background:#172741bd;border-color:#5c7da45e;color:#c5d7f0}
+.heart:hover,.heart[aria-pressed=true]{background:#365780;border-color:#779ed1;color:#d7eaff}
+.breadcrumb{color:#acbcd3}.breadcrumb a:hover{color:#c1dbff}
+.chip{background:#1c2a40;color:#c0cfe4;border-color:#3e526d}
+.chip:hover{border-color:#83acdf}
+.chip.active,.chip[aria-pressed=true]{background:#739fd8;color:#13223a;border-color:#92bfff;box-shadow:0 0 15px #74a9f01b}
+.field{background:#141f31;color:#e6edf7;border-color:#40546f}
+.field::placeholder{color:#9baec8;opacity:1}.field:hover{border-color:#6383a8}
+.empty-state{background:#19263a;border-color:#47617c}
+.detail-visual .photo{border-color:#40516b;background-color:#1d2939}
+.visual-note,.detail-pricing .caption{color:#abbbd1}
+.choice{background:#1a293c;color:#cad8eb;border-color:#405671}
+.choice[aria-pressed=true]{background:#304d70;color:#dcecff;border-color:#83b1ec;box-shadow:0 0 0 1px #83b1ec}
+.swatch{border-color:#b1cff550}
+.info-panel{background:radial-gradient(ellipse at top right,#477cb132,transparent 60%),#1a283e}
+.service-image{border-color:#3d526e;background-color:#1a2637;box-shadow:0 0 30px #5285c017}
+.photo.actual-photo,.photo.no-photo{background:#1d2b3e}
+.photo.no-photo{color:#a0b5d2}
+.stock-label{color:#b5ddcb;background:#29483f}
+.stock-label.unavailable{color:#c6bcce;background:#3b3645}
+/* Accounts and administrator */
+.auth-tabs a{color:#afc1da;border-color:#405772;background:#192a40}
+.auth-tabs a.selected{background:#82ace3;border-color:#8fbbf7;color:#14233b}
+.stack-form label{color:#cfddf0}.form-status{color:#b6c8e0}.form-status.error{color:#ffc0bc}.form-status.success-text{color:#b1e5c8}
+.discount-card{background:radial-gradient(ellipse at top right,#83bdff5e,transparent 70%),linear-gradient(145deg,#304e73,#223853);color:#daebff;border:1px solid #5d80ae;box-shadow:0 8px 24px #07142235}
+.discount-card p{color:#c0d5f0}.loyalty-pill{background:#263a54;border-color:#486484;color:#c8dcf7}
+.order-row,.customer-row,.inventory-row{border-top-color:#354761}
+.empty-note{color:#adbed6}
+.inventory-editor{background:#17263b;border-color:#475f7b}.inventory-photo-row img,.inventory-thumb .photo{background:#17263b;border-color:#405873}
+.inventory-check input{accent-color:#8bb9f6}
+.inventory-row-actions .btn{background:#23355075}
+.admin-nav{gap:8px;margin-bottom:20px}
+.admin-nav .chip{white-space:normal}
+/* Repair price list — public and management views */
+.service-action-row{display:flex;flex-wrap:wrap;gap:9px}
+.repair-panel{margin:22px 0;scroll-margin-top:115px}
+.repair-panel .section-head{margin-bottom:18px}
+.repair-panel h2{margin:0 0 5px}
+.repair-filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.repair-filters input{flex:1;min-width:180px}
+.repair-table{width:100%;border:1px solid #3b506d;border-radius:13px;overflow:hidden}
+.repair-table-head,.repair-price-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(105px,.32fr) minmax(110px,.29fr);gap:18px;align-items:center;padding:16px 18px}
+.repair-table-head{background:#29405d;color:#b9d0ec;font-size:.78rem;font-weight:600}
+.repair-table-head>span:last-child,.repair-price{text-align:right}
+.repair-price-row{background:#18263a;border-top:1px solid #364b65}
+.repair-price-row:nth-child(odd){background:#1c2b41}
+.repair-model{display:block;font-size:.76rem;color:#9dbbe1;margin-bottom:6px;overflow-wrap:anywhere}
+.repair-price-row h3,.repair-admin-row h3{font-size:1.06rem;letter-spacing:-.012em;overflow-wrap:anywhere}
+.repair-price-row p,.repair-admin-row p{font-size:.82rem;margin-top:5px;overflow-wrap:anywhere}
+.repair-duration{font-size:.85rem;color:#b7c6db;overflow-wrap:anywhere}
+.repair-price{color:#c6e0ff;font-size:1.13rem;overflow-wrap:anywhere}
+.repair-empty{padding:28px 16px}
+.repair-admin-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:16px;padding:15px 0;border-top:1px solid #3a4e67}
+.repair-admin-row .loyalty-pill{font-size:.7rem;padding:4px 7px;margin-top:7px}
+.repair-admin-row strong{color:#c9e1ff}
+.repair-admin-row[hidden]{display:none!important}
+/* Basket / notifications */
+.drawer{background:#19283d;color:var(--text);border-left-color:#435b79}.drawer::backdrop{background:#08121f9e;backdrop-filter:blur(4px)}
+.drawer-head{background:#18273bf5;border-color:#3c516e}
+.cart-item{border-color:#354964}
+.qty button{background:#263b55;border-color:#4b6587;color:#e1ecfb}
+.remove-button,.drawer-back{color:#b4d0f7}
+.cart-summary{background:#21354e;border-color:#466282}
+.total-row{color:#bccee5}.notice{background:#233950;border-color:#486684;color:#cadcf3}
+.success,.notice.success{background:#203d37;border-color:#507f6e;color:#c4ead5}
+.order-reference{color:#d5ecdf}
+#toast{background:#304b69;color:#ecf4ff;border-color:#6d95c8;box-shadow:var(--shadow)}
+.footer{background:#121e30;border-color:#324761}
+.footer-inner nav{color:#acbfd9}.footer-social{color:#c1d7f5;border-color:#486687}
+.footer-social:hover{background:#29415d}
+.footer-bottom{border-color:#344963;color:#a4b5ce}
+@media(max-width:1100px){.hero{min-height:455px}}
+@media(max-width:760px){
+ .page{padding-top:16px}.nav{background:#19283e;border-bottom-color:#405675}.nav a{border-bottom-color:#354961}
+ .hero{min-height:550px;aspect-ratio:auto;background-size:auto 65%;background-position:85% bottom}
+ .hero:before{background:radial-gradient(ellipse at top left,#3d6da653,transparent 46%),linear-gradient(#17263c 0%,#17263c 30%,#17263ce8 45%,#17263c55 65%,transparent 85%)}
+ .hero-content{max-width:100%;padding:25px 21px 0}.hero h1{font-size:clamp(2.65rem,10.5vw,3.8rem)}
+ .service-strip a{padding:16px 18px}.section{margin-top:40px}.loyalty-detail{border-color:#4c6689}
+ .catalog-intro>.btn{margin-top:15px}.repair-panel{scroll-margin-top:90px}
+ .repair-table-head{display:none}
+ .repair-price-row{grid-template-columns:minmax(0,1fr) auto;gap:9px;padding:15px}
+ .repair-price-row:first-of-type{border-top:0}
+ .repair-price-row>div{grid-column:1/-1}
+ .repair-price{font-size:1.02rem}
+ .repair-admin-row{grid-template-columns:minmax(0,1fr) auto;gap:9px}
+ .repair-admin-row .inventory-row-actions{grid-column:1/-1}
+ .repair-filters select,.repair-filters input{width:100%}
+ .inventory-form input[type=file]{font-size:.78rem}
+}
+@media(max-width:360px){.hero{min-height:525px}.repair-price-row{padding:12px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* Unconfirmed imported stock — no invented price or photograph. */
+.stock-label.pending-stock,.loyalty-pill.pending-stock{color:#f1d8a5;background:#4b4031;border-color:#79684b}
+.source-price-note{display:block;font-size:.74rem;color:#acbbcf;line-height:1.4;margin-top:6px}
+.product .price.pending-price{font-size:.92rem;color:#c7d4e7}
+.detail-pricing .price.pending-price{font-size:1.25rem}
+.product .no-photo{aspect-ratio:4/3;background:radial-gradient(ellipse at 50% 0,#39567c45,transparent 65%),#1c2b41;color:#a4b8d2;font-size:.78rem}
+.import-photo-ref{overflow-wrap:anywhere;font-size:.78rem}
+.inventory-row>strong{max-width:145px;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:760px){.product .price.pending-price{font-size:.83rem}.inventory-tools #inventory-status{width:100%}}

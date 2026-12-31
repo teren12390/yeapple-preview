@@ -1,0 +1,5 @@
+.demo-role{padding:5px 10px;border:1px solid #58728f;border-radius:99px;background:#22364e;color:#e4efff;font-size:.72rem;line-height:1.2;white-space:nowrap}
+.demo-role:hover{background:#dce9fa;color:#13263e}
+.demo-role:focus-visible{outline:2px solid #cbe0ff;outline-offset:2px}
+.preview-bar{gap:7px}
+@media(max-width:760px){.demo-role{font-size:.65rem;padding:4px 7px}}

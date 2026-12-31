@@ -1,0 +1,194 @@
+/* YEAPPLE / Signature: classic storefront layout, midnight navy and brushed-silver light. */
+:root {
+  --bg:#090f1b; --panel:#121d2c; --panel2:#1a293b;
+  --text:#f3f6fc; --muted:#a8b6cb; --line:#2b3a50;
+  --blue:#afcaff; --blue2:#d9e7ff; --focus:#b5d6ff;
+  --radius:19px; --shadow:0 22px 58px #02060c55;
+}
+body {
+  background:radial-gradient(ellipse at 90% 0%,#20385a65,transparent 35%),
+             radial-gradient(ellipse at 0% 56%,#172d4640,transparent 36%),var(--bg);
+  background-attachment:fixed; overflow-x:hidden;
+  font-feature-settings:"kern"; -webkit-font-smoothing:antialiased;
+}
+main,.footer{position:relative;z-index:1}
+.preview-bar{position:relative;z-index:22;min-height:34px;gap:8px;flex-wrap:wrap;background:#101a29;border-color:#25344a}
+.theme-switch{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:4px 11px;background:#1c2b40;border:1px solid #3b536f;border-radius:99px;color:#d9e8fb;font-size:.72rem;line-height:1.2;transition:background .2s,border .2s}
+.theme-switch[aria-pressed=true]{background:#dceafe;border-color:#ecf4ff;color:#17283d;box-shadow:0 0 12px #d4e5ff28}
+.header{background:#0b1422ee;box-shadow:0 12px 28px #02060b35;border-bottom-color:#2c3b50}
+.header-inner{min-height:78px}
+.brand-logo{mix-blend-mode:screen}
+.icon-button:hover{background:#1c2c42;border-color:#405675}
+.nav a{position:relative;transition:color .2s}
+.nav a.active{color:#f5f8ff;text-decoration:none}
+.nav a.active:after{content:"";position:absolute;left:4px;right:4px;bottom:4px;height:2px;background:linear-gradient(90deg,#7a9dcb,#eef5ff,#7a9dcb);border-radius:3px;box-shadow:0 0 8px #c3dcff50}
+.page{padding-top:29px;animation:ye-page-in .38s cubic-bezier(.2,.75,.25,1) both}
+.hero{
+  min-height:520px;aspect-ratio:2.28;isolation:isolate;
+  background:#080f1c url('./assets/hero-signature.png') center 52%/cover no-repeat;
+  border:1px solid #39506f;border-radius:25px;
+  box-shadow:0 26px 65px #01050d65,0 0 35px #8eb6ff0c,inset 0 1px 0 #e4efff50;
+}
+.hero:before{
+  background:linear-gradient(90deg,#090f1cde 0%,#0a1221b5 26%,#0a162444 46%,transparent 65%),
+    radial-gradient(ellipse at 5% -10%,#7da2d526,transparent 50%);
+}
+.hero:after,.repair-hero:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 1px 0 #e2edff69,inset 0 -30px 60px #03070f20;background:linear-gradient(130deg,transparent 45%,#e4efff07 51%,transparent 63%)}
+.hero-content,.repair-hero-copy{position:relative;z-index:1}
+.hero-content{max-width:59%;padding-left:clamp(30px,5.3vw,80px)}
+.hero h1{font-size:clamp(3rem,5.5vw,5.5rem);font-weight:650;line-height:1.03;letter-spacing:-.055em;color:#f4f7ff}
+.hero h1 span,.repair-hero h1 span{
+  color:#c4d7f6;background:linear-gradient(112deg,#f2f7ff 0%,#b9d0f7 45%,#94b6ef 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero p{color:#c3cfe0;line-height:1.65;max-width:450px}
+.hero-actions{gap:11px}
+.btn,.drawer .btn{background:linear-gradient(135deg,#f4f7fd,#c2d6f1);color:#142139;border:1px solid #e3edfc;border-radius:11px;box-shadow:inset 0 1px 0 white,0 7px 18px #9cbeed13;font-weight:650;transition:transform .2s,background .2s,box-shadow .2s,border-color .2s}
+.btn:hover{background:linear-gradient(135deg,#fff,#d1e3ff);color:#142139;box-shadow:0 9px 24px #a6c7f72c;transform:translateY(-1px)}
+.btn.secondary,.drawer .btn.secondary{background:#172439;border-color:#415775;color:#eaf2ff;box-shadow:inset 0 1px 0 #e2efff12}
+.hero-actions .btn.secondary{background:#0c1729a6;backdrop-filter:blur(10px)}
+.btn.secondary:hover,.hero-actions .btn.secondary:hover{background:#23364e;border-color:#8caacf;color:#fff}
+.btn:disabled{opacity:.45;box-shadow:none;transform:none}
+.section{margin-top:56px}
+.section-head{margin-bottom:22px}
+.section-head h2{font-size:clamp(1.8rem,3.3vw,2.8rem);font-weight:650}
+.text-link{color:#b1ccf7}.text-link:hover{color:#f0f6ff}
+.bento{grid-template-rows:190px 190px;gap:14px}
+.category-card{background:#111a2a;border:1px solid #34455e;box-shadow:inset 0 1px 0 #edf6ff19,0 12px 25px #02070d25;border-radius:20px;transition:transform .28s,border-color .28s,box-shadow .28s}
+.category-card:after{background:linear-gradient(90deg,#101a2af0 0%,#12203390 32%,transparent 70%)}
+.category-card.wide:after{background:linear-gradient(140deg,#111a2cf5 0%,#12203860 32%,transparent 65%)}
+.category-card .tile-copy{top:24px;left:24px}
+.category-card .tile-photo:not(.actual-photo):not(.no-photo),.photo:not(.actual-photo):not(.no-photo){background-image:url('./assets/products-signature.png')}
+.category-card .tile-photo{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.category-card:hover .tile-photo{transform:scale(1.035)}
+.category-card h3{font-weight:650;color:#f2f6ff}
+.tile-arrow{color:#bfd6fb}
+.category-card.trade{background:radial-gradient(ellipse at 95% 0%,#607ba73d,transparent 74%),linear-gradient(135deg,#19283b,#101c2d)}
+.category-strip a{background:#121e30;border-color:#2c3d55;color:#d0def2;border-radius:10px}
+.category-strip a:hover{background:#1e3049;border-color:#7495bf;color:#fff}
+.product,.account-panel,.auth-card,.info-panel,.repair-model-panel,.repair-results-panel,.checkout-section,.managed-order,.benefit{border-color:#2e4057;background:linear-gradient(145deg,#172337,#111c2c);box-shadow:inset 0 1px 0 #e6efff13,0 12px 32px #03081030}
+.product{border-radius:18px;transition:transform .28s,border-color .28s,box-shadow .28s}
+.product:hover,.category-card:hover{transform:translateY(-4px);border-color:#819dc4;box-shadow:0 17px 37px #02050d55,0 0 20px #9dbfff12}
+.product:before,.account-panel:before,.auth-card:before{background:linear-gradient(90deg,transparent,#e6f1ff70,transparent);z-index:1}
+.product .photo{background-color:#101a29;border-bottom-color:#2c3b50;transition:filter .25s}
+.product:hover .photo{filter:brightness(1.04)}
+.product .actual-photo{aspect-ratio:4/4.3;background:#101824}
+.product .actual-photo img{object-fit:contain;width:100%;height:100%}
+.product .no-photo{aspect-ratio:4/4.3;background:radial-gradient(ellipse at 50% 10%,#39557739,transparent 75%),#111d2e;color:#9eb1ca}
+.product-copy h3{font-weight:650}
+.price{color:#f2f6ff;font-weight:700}
+.field{border-radius:10px;border-color:#3b4f6b;background:#0e1828;color:#e7effc}
+.chip{min-height:38px;border-radius:99px;background:#172438;border-color:#384f6b;transition:background .2s,border .2s,transform .2s}
+.chip.active,.chip[aria-pressed=true],.auth-tabs a.selected{background:#d7e5fa;border-color:#edf4ff;color:#13253c}
+.choice[aria-pressed=true]{background:#263d5c;border-color:#9ebfe8;box-shadow:0 0 0 1px #9ebfe8}
+.service-strip{background:#32455e;border-color:#354960;gap:1px;border-radius:17px;margin-top:0}
+.service-strip a{background:linear-gradient(150deg,#17283c,#132031);padding:25px;color:#e4eefc;transition:background .2s}
+.service-strip a:hover{background:#263c57}
+.service-strip strong{font-weight:650;color:#f1f5fd}
+.service-strip span{color:#c9ddf8}
+.loyalty-banner{background:radial-gradient(ellipse at 100% 0%,#93b8ed26,transparent 69%),linear-gradient(135deg,#152337,#1c2b40);border:1px solid #455b78;border-radius:21px;box-shadow:inset 0 1px 0 #e7f3ff24,0 15px 36px #060a152e}
+.loyalty-detail .large-value{color:#d9e7fb;text-shadow:none}
+.drawer,.drawer-head{background:#122033;border-color:#354c68}
+.cart-summary,.notice,.discount-card{border-color:#425d7b;background:#1a2d45}
+.success,.notice.success{background:#203d37;border-color:#507f6e}
+.footer{background:#0d1726;border-color:#2b3d55}
+
+/* Repair flow — family tabs and compact illustrated cards, not a table. */
+.repair-hero{min-height:360px;background-position:right 45%;background-size:cover;border-color:#405572;box-shadow:0 22px 60px #0005,inset 0 1px 0 #eaf4ff40}
+.repair-hero:before{background:linear-gradient(90deg,#0d192cf5 0%,#15253cde 31%,#12213785 60%,#1221370a 100%)}
+.repair-hero-copy{max-width:660px}
+.repair-hero h1{font-size:clamp(2.45rem,4.4vw,4.5rem);font-weight:670}
+.repair-device-grid{gap:12px}
+.repair-device{border-radius:17px;border-color:#354f70;background:#122033;box-shadow:inset 0 1px 0 #d5ebff24;transition:transform .26s,border .26s,box-shadow .26s}
+.repair-device-copy{background:linear-gradient(160deg,#1d2e45,#111e30);padding:13px}
+.repair-device[aria-pressed=true]{border-color:#deedff;box-shadow:0 0 0 1px #c6e1ff,0 0 28px #bbdcff2b}
+.repair-device[aria-pressed=true] .repair-selected{background:#f0f7ff;color:#142e49}
+.repair-workspace{grid-template-columns:minmax(330px,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+.repair-model-panel,.repair-results-panel{border-radius:21px;padding:22px;background:radial-gradient(ellipse at top right,#4981c021,transparent 60%),linear-gradient(140deg,#17263a,#111d2d)}
+.repair-model-panel h2,.repair-results-panel h2{font-size:1.6rem}
+.repair-series{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.series-chip{background:#182b43;border:1px solid #496586;color:#cbdcf2;border-radius:99px;padding:6px 11px;font-size:.78rem;min-height:33px;transition:background .2s,border .2s}
+.series-chip:hover{border-color:#a4bfdc}
+.series-chip[aria-pressed=true]{background:#dcecff;color:#15283e;border-color:#edf5ff;box-shadow:0 0 12px #b4d6ff28}
+.repair-model-count{font-size:.78rem;color:#abc4e0;margin:4px 0 10px}
+.repair-model-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:465px;gap:9px;padding:2px 5px 5px 2px}
+.model-option{display:grid;grid-template-columns:22px minmax(0,1fr) 15px;align-items:center;gap:9px;min-height:57px;padding:10px;border-radius:12px;border-color:#3d5778;background:linear-gradient(125deg,#1c2e45,#17263a);box-shadow:inset 0 1px 0 #c2def21b;line-height:1.3;transition:transform .2s,background .2s,border .2s}
+.model-name{font-weight:600;font-size:.83rem;overflow-wrap:anywhere}
+.model-check{color:#b7d6ff;font-size:.8rem}
+.model-mini-icon{display:block;width:17px;height:29px;border:1.5px solid #a2c1e6;border-radius:5px;background:linear-gradient(145deg,#b8d7ff48,#101e35 66%);box-shadow:inset 0 1px 0 #f3f8ff6b}
+.model-mini-icon[data-kind="Mac"]{height:18px;width:22px;border-radius:3px}
+.model-mini-icon[data-kind="iPad"]{height:25px;width:21px}
+.model-mini-icon[data-kind="Apple Watch"]{height:20px;width:18px;border-radius:7px}
+.model-mini-icon[data-kind="AirPods"]{height:17px;width:22px;border-radius:8px}
+.model-option[aria-pressed=true]{border-color:#c8e3ff;background:linear-gradient(130deg,#314e71,#203650);box-shadow:0 0 17px #b8d6ff29;color:#fff}
+.custom-model{grid-template-columns:minmax(0,1fr) auto;border-style:dashed}
+.repair-consult-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.repair-price-cards{grid-template-columns:minmax(0,1fr)}
+.repair-quote-card{border-radius:15px;border-color:#4e6688;box-shadow:inset 0 1px 0 #e1efff27}
+.repair-quote-top{flex-direction:row;justify-content:space-between;align-items:flex-start}
+.repair-quote-top>div{min-width:0}
+.repair-quote-card .repair-price{font-size:1.22rem;flex:none;max-width:45%;text-align:right}
+.repair-request-panel{border-color:#647f9f;box-shadow:inset 0 1px 0 #e4f4ff38,0 15px 35px #07132638}
+.checkout-summary{box-shadow:inset 0 1px 0 #e3f1ff30,0 15px 40px #02081040}
+/* Entrance and route transitions: quick, readable, no hidden content until scroll. */
+@keyframes ye-page-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ye-card-in{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.products .product,.bento .category-card,.repair-device-grid .repair-device,.repair-model-grid .model-option,.checkout-sections .checkout-section,.service-strip>a{animation:ye-card-in .44s cubic-bezier(.2,.75,.2,1) backwards}
+.products .product:nth-child(2),.bento .category-card:nth-child(2),.repair-device:nth-child(2),.service-strip>a:nth-child(2),.checkout-section:nth-child(2){animation-delay:.045s}
+.products .product:nth-child(3),.bento .category-card:nth-child(3),.repair-device:nth-child(3),.service-strip>a:nth-child(3),.checkout-section:nth-child(3){animation-delay:.09s}
+.products .product:nth-child(4),.bento .category-card:nth-child(4),.repair-device:nth-child(4){animation-delay:.135s}
+.products .product:nth-child(5),.bento .category-card:nth-child(5),.repair-device:nth-child(5){animation-delay:.18s}
+[data-admin-section]:not([hidden]){animation:ye-page-in .28s ease-out both}
+.repair-device[aria-pressed=true]{animation:device-select .4s ease-out}
+.model-option[aria-pressed=true]{animation:model-select .3s ease-out}
+/* Winter is reversible, background-only, with a restrained frosted upper edge. */
+#snow-layer{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+#snow-layer[hidden]{display:none}
+#snow-layer i{position:absolute;top:-12px;left:var(--x);height:var(--size);width:var(--size);border-radius:50%;background:#e9f4ff;opacity:.5;box-shadow:0 0 6px #b2d6ff77;animation:ye-snow var(--duration) linear var(--delay) infinite;will-change:transform}
+@keyframes ye-snow{0%{transform:translate3d(0,-4vh,0);opacity:0}12%{opacity:.6}86%{opacity:.58}100%{transform:translate3d(var(--drift),106vh,0);opacity:0}}
+html[data-theme=winter] body{background:radial-gradient(ellipse at 83% 0,#29415f48,transparent 35%),radial-gradient(ellipse at 10% 40%,#243b582f,transparent 35%),#0a1321}
+html[data-theme=winter] .hero,html[data-theme=winter] .repair-hero{border-top-color:#dcecff;box-shadow:0 20px 60px #0005,0 0 42px #bedfff23,inset 0 1px 0 #f5fbff}
+html[data-theme=winter] .hero:after,html[data-theme=winter] .repair-hero:after{background:linear-gradient(90deg,transparent,#e5f4ff90 27%,#d7ebff60 65%,transparent) top center/100% 1px no-repeat;box-shadow:inset 0 2px 12px -8px #eff8ffcc}
+html[data-theme=winter] .theme-switch{transform:none}
+@media(max-width:1100px){
+  .hero{min-height:455px;aspect-ratio:2.15}
+  .hero-content{max-width:61%}
+  .repair-workspace{grid-template-columns:minmax(300px,1fr) minmax(0,1fr)}
+  .repair-device-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .bento{grid-template-rows:165px 165px}
+}
+@media(max-width:760px){
+  .preview-bar{font-size:.65rem;min-height:34px}.theme-switch{margin-left:3px;font-size:.65rem;padding:3px 8px}
+  .header-inner{min-height:64px}
+  .nav{background:#132034}.nav a.active:after{display:none}
+  .page{padding-top:16px}.section{margin-top:38px}
+  .section-head{margin-bottom:16px}.section-head h2{font-size:clamp(1.5rem,6vw,2rem)}
+  .hero{display:block;min-height:565px;aspect-ratio:auto;background-size:auto 65%;background-position:84% bottom;border-radius:20px}
+  .hero:before{background:linear-gradient(180deg,#0b1525 0%,#0b1525 29%,#0b1525dc 43%,#0b152555 60%,transparent 78%)}
+  .hero-content{max-width:100%;padding:29px 21px 0}
+  .hero h1{font-size:clamp(2.4rem,10.1vw,3.9rem);letter-spacing:-.05em}
+  .hero p{line-height:1.55;margin:14px 0 20px;font-size:.98rem}
+  .hero-actions .btn{min-height:45px;font-size:.83rem}
+  .bento{grid-template-rows:repeat(3,150px);gap:10px}
+  .category-card{border-radius:15px}
+  .category-card .tile-copy{left:15px;top:18px}
+  .product{border-radius:15px}
+  .service-strip a{padding:17px 18px}
+  .loyalty-banner{border-radius:17px}
+  .repair-hero{min-height:450px;background-position:75% bottom;background-size:auto 75%;border-radius:20px}
+  .repair-hero:before{background:linear-gradient(180deg,#0f1b2e 0%,#14243aee 43%,#14263c20 90%)}
+  .repair-workspace{grid-template-columns:minmax(0,1fr)}
+  .repair-model-panel,.repair-results-panel{padding:16px}
+  .repair-device-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .repair-device-copy{padding:9px 8px 11px}
+  .repair-model-grid{max-height:350px;gap:7px}
+  .model-option{grid-template-columns:17px minmax(0,1fr) 12px;gap:6px;padding:8px}
+  .model-mini-icon{width:14px;height:24px}.model-name{font-size:.77rem}
+  .repair-quote-top{flex-direction:column}.repair-quote-card .repair-price{max-width:100%;text-align:left}
+}
+@media(max-width:365px){
+  .hero{min-height:565px;background-size:auto 57%}
+  .repair-device-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .model-option{grid-template-columns:minmax(0,1fr) 12px}.model-mini-icon{display:none}.preview-bar{gap:3px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#snow-layer{display:none!important}}
